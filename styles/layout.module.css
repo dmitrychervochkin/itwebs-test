@@ -1,0 +1,30 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    color: white;
+    border-bottom: 1px solid #393939;
+    height: 70px;
+    background-color: black;
+    z-index: 100;
+}
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 70px);
+}
+
+.nav {
+    display: flex;
+    gap: 50px;
+}
+.nav a {
+    text-decoration: none;
+    color: #393939;
+    transition: color 0.2s;
+}
+.nav a:hover {
+    color: #ffffff;
+}

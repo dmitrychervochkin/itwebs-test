@@ -1,0 +1,148 @@
+.container {
+    min-height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #00ff2a70 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: bgMove 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes bgMove {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 200px 200px;
+    }
+}
+
+.openModal {
+    padding: 10px 20px;
+    background: #00ff2a;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.modal {
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 12px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transform: translateY(-50px);
+    opacity: 0;
+    animation: slideFadeIn 0.4s forwards;
+}
+
+@keyframes slideFadeIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal input[type="text"] {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.fileDrop {
+    border: 2px dashed #00ff2a;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.fileDrop.dragOver {
+    background: rgba(0, 255, 42, 0.1);
+    border-color: #00ff7a;
+}
+
+.filePreview {
+    max-width: 100%;
+    max-height: 150px;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.modal button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background: #00ff2a;
+    transition: background 0.3s;
+}
+
+.modal button:hover {
+    background: #00ff7a;
+}
+
+.closeModal {
+    background: #ff3e3e;
+    margin-top: 10px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    color: black;
+    transform: translateX(-50%) translateY(50px);
+    opacity: 0;
+    padding: 10px 20px;
+    border-radius: 8px;
+    z-index: 20;
+    animation: toastIn 0.4s forwards;
+}
+
+@keyframes toastIn {
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal {
+        width: 90%;
+        padding: 20px;
+    }
+}
